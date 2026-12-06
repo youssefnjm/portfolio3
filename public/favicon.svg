@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" ry="16" fill="#faf8f0" stroke="#1a1a1a" stroke-width="4"/>
+  <path d="M14 46c12-2 24 2 36-1" fill="none" stroke="#e9d98a" stroke-width="5" stroke-linecap="round"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="26" fill="#1a1a1a">YN</text>
+</svg>

@@ -1,16 +1,36 @@
-# React + Vite
+# Youssef Noujoum — developer journal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React 19, Vite and Tailwind CSS v4. The design is a hand-drawn notebook: ruled paper, tape, sticky notes and sketchy borders.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build → dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Structure
 
-## React Compiler
+```
+src/
+  index.css              design tokens (@theme), theme colors, fonts, base styles
+  App.jsx                page shell: navbar, sections, footer
+  hooks/useTheme.js      light/dark toggle (initial theme is set in index.html)
+  data/                  all content: projects, skills, certificates, timeline, links
+  components/
+    layout/              Container, JournalSection (page wrapper), SectionHeader, Navbar, Footer
+    ui/                  Button, Tag, Reveal, ThemeToggle, Paper (Tape, StickyNote, Polaroid, Scribble)
+  sections/              Hero, About, Projects, Skills, Certificates, Contact
+  assets/                images, fonts, CV
+```
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Design system
 
-## Expanding the ESLint configuration
+Styling is Tailwind-first; `src/index.css` only holds what utilities can't express (tokens, fonts, the paper grain and the `.inverse` scope).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Colors** (`bg-page`, `bg-paper`, `text-ink`, `text-muted`, `border-line`, `bg-note`, `text-stamp`, …) follow the active theme. Tailwind's default palette is turned off so only journal colors exist. Wrapping an element in `.inverse` flips it to the dark "notebook page" palette (stack cards, hero frame, contact letter).
+- **Type**: `font-display` (Boldonse) for headings, `font-mono` (Space Mono) for body and labels, `font-hand` for annotations, `font-serif` for the letter and checklists. Sizes: `text-display`, `text-h2`, `text-h3`, `text-h4`, `text-lead`, `text-body`, `text-small`, `text-label`, `text-hand`.
+- **Layout**: one container (`max-w-page`, `px-5 sm:px-8`), every section uses `JournalSection` (`py-20 md:py-28`) and `SectionHeader`.
+- **Shapes**: `rounded-sketch`, `rounded-sketch-sm`, `rounded-pill`, `rounded-note`, `shadow-sketch(-sm|-lg)`, `bg-ruled` (line spacing via `[--rule:34px]`).
+
+To add a project, add an entry to `src/data/projects.js`.
