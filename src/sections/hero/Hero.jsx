@@ -27,11 +27,11 @@ function HeroArt() {
           />
         </Polaroid>
         <StickyNote className="-left-6 bottom-8 w-28 -rotate-7 text-lg sm:-left-9 sm:w-36 sm:text-hand">
-          psst… my eyes follow you 👀
+          {/* Say hi 👋 */}
+          {/* <br /> */}
+          let's make something amazing!
         </StickyNote>
       </div>
-      <span aria-hidden="true" className="absolute -left-8 top-[30%] hidden font-mono text-4xl text-muted/40 lg:block">{'{'}</span>
-      <span aria-hidden="true" className="absolute -right-6 bottom-[22%] hidden font-mono text-3xl text-muted/30 lg:block">;</span>
     </Reveal>
   )
 }
@@ -43,7 +43,7 @@ export default function Hero() {
       <Container className="relative flex flex-1 flex-col">
         <div className="grid flex-1 items-center gap-14 pb-14 pt-6 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:py-10">
           <Reveal>
-            <Eyebrow>Portfolio · Vol. 3 · 2026</Eyebrow>
+            <Eyebrow>Hi, I&apos;m {SITE.name}</Eyebrow>
             <h1 className="mt-6 font-display text-display text-ink lg:text-display-lg">
               <span className="block">Designed</span>
               <span className="block">

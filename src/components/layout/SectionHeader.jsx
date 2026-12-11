@@ -14,7 +14,7 @@ export function Eyebrow({ className, children }) {
 /** "(04)" style counter set next to a heading. */
 export function Counter({ value }) {
   return (
-    <sup className="ml-2 inline-block -translate-y-[1.9em] font-mono text-[0.28em] font-bold tracking-normal text-muted">
+    <sup className="ml-2 inline-block -translate-y-[1.2em] font-mono text-[0.28em] font-bold tracking-normal text-muted">
       ({String(value).padStart(2, '0')})
     </sup>
   )

@@ -31,8 +31,8 @@ export default function Typewriter({ words, className }) {
   }, [words, index, length, deleting])
 
   return (
-    <p className={cn('flex h-[1.3em] items-center gap-3 font-serif text-[clamp(1.125rem,2.2vw,1.625rem)] italic leading-tight text-muted', className)}>
-      <span aria-hidden="true" className="not-italic text-note-ink">→</span>
+    <p className={cn('flex h-[1.3em] items-center gap-3 font-hand text-[clamp(1.5rem,2.6vw,2rem)] leading-tight text-muted', className)}>
+      <span aria-hidden="true" className="text-note-ink">→</span>
       <span aria-hidden="true" className="animate-blink whitespace-nowrap border-r-[3px] border-note pr-1.5">
         {words[index].slice(0, length)}
       </span>

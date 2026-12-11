@@ -13,10 +13,17 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------- Fonts ---------- */
+/* Variable font: weight, optical size, SOFT (rounded terminals) and WONK axes */
 @font-face {
-  font-family: "Boldonse";
-  src: url("./assets/fonts/boldonse/Boldonse-Regular.ttf") format("truetype");
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces/Fraunces-Variable.woff2") format("woff2");
   font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("./assets/fonts/patrick-hand/PatrickHand-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -117,25 +124,29 @@
   --color-cream: #faf8f0;
 
   /* Typefaces */
-  --font-display: "Boldonse", "Arial Black", sans-serif;
+  /* Headings: bold, soft and slightly wonky Fraunces, set once for every font-display use */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-display--font-variation-settings: "wght" 720, "SOFT" 100, "WONK" 1;
   --font-mono: "Space Mono", ui-monospace, monospace;
-  --font-hand: "Chalkboard SE", "Comic Sans MS", "Patrick Hand", "Segoe Print", cursive;
-  --font-serif: "Times New Roman", Georgia, serif;
+  --font-hand: "Patrick Hand", "Chalkboard SE", "Segoe Print", cursive;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif--font-variation-settings: "SOFT" 100;
 
   /* Type scale */
-  --text-display: clamp(2.5rem, 10vw, 4.5rem);
-  --text-display--line-height: 0.9;
-  --text-display--letter-spacing: -0.045em;
-  --text-display-lg: min(6.4vw, 5rem);
-  --text-h2: clamp(1.875rem, 5.5vw, 3.5rem);
-  --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.03em;
-  --text-h3: clamp(1.5rem, 2.6vw, 2.125rem);
+  --text-display: clamp(3rem, 16vw, 5.5rem);
+  /* Fraunces has a small x-height, so headings are set tight to keep lines together */
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.04em;
+  --text-display-lg: min(8vw, 6.75rem);
+  --text-h2: clamp(2.375rem, 6.5vw, 4.5rem);
+  --text-h2--line-height: 0.98;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.75rem, 3vw, 2.5rem);
   --text-h3--line-height: 1.05;
-  --text-h3--letter-spacing: -0.02em;
-  --text-h4: 1.25rem;
-  --text-h4--line-height: 1.25;
-  --text-h4--letter-spacing: -0.01em;
+  --text-h3--letter-spacing: -0.025em;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 1.15;
+  --text-h4--letter-spacing: -0.015em;
   --text-lead: clamp(1.125rem, 1.8vw, 1.375rem);
   --text-lead--line-height: 1.45;
   --text-body: 0.9375rem;

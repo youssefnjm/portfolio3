@@ -12,8 +12,8 @@ export function MarginDoodles({ left, right }) {
       <div className="absolute bottom-4 right-4 size-12 -rotate-3 rounded-bl-[30px] border-2 border-ink/10" />
       <div className="absolute left-2 top-1/2 hidden size-4 rotate-[15deg] rounded-full border border-dashed border-ink/15 md:block" />
       <div className="absolute right-2 top-1/3 hidden size-3 rotate-45 border border-ink/15 md:block" />
-      {left && <span className="absolute left-2 top-40 hidden font-mono text-4xl text-muted/40 md:block">{left}</span>}
-      {right && <span className="absolute right-4 top-1/2 hidden font-mono text-3xl text-muted/30 md:block">{right}</span>}
+      {left && <span className="absolute left-2 top-40 hidden font-mono text-4xl text-muted/40 xl:block">{left}</span>}
+      {right && <span className="absolute right-4 top-1/2 hidden font-mono text-3xl text-muted/30 xl:block">{right}</span>}
     </div>
   )
 }

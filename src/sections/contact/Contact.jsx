@@ -13,7 +13,7 @@ export default function Contact() {
         eyebrow="Last chapter · Contact"
         title={
           <>
-            Let&apos;s make something <Scribble>together</Scribble>.
+            Let&apos;s make something <span className="whitespace-nowrap"><Scribble>together</Scribble>.</span>
           </>
         }
       />

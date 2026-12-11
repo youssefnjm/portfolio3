@@ -35,7 +35,7 @@ export default function About() {
         eyebrow="Chapter 01 · About me"
         title={
           <>
-            A dev with a <Scribble>sketchbook</Scribble>.
+            A dev with a <span className="whitespace-nowrap"><Scribble>sketchbook</Scribble>.</span>
           </>
         }
       />
@@ -53,7 +53,7 @@ export default function About() {
             />
           </Polaroid>
           <StickyNote className="-right-3 -top-10 w-28 rotate-6 text-lg sm:-bottom-8 sm:-right-6.5 sm:top-auto sm:w-36 sm:text-hand">
-            coffee ☕ + code = happy
+            coffee + code = happy
           </StickyNote>
         </Reveal>
 
@@ -84,7 +84,7 @@ export default function About() {
                 className={`flex flex-col-reverse items-center rounded-sketch-sm border-2 border-ink px-2 py-4 text-center sm:px-3.5 ${STAT_TILT[i]}`}
               >
                 <dt className="mt-1 font-mono text-label uppercase tracking-[0.14em] text-muted">{stat.label}</dt>
-                <dd className="font-display text-[1.75rem] leading-none text-ink sm:text-4xl lg:text-5xl">{stat.value}</dd>
+                <dd className="font-display text-4xl leading-none text-ink sm:text-5xl lg:text-6xl">{stat.value}</dd>
               </div>
             ))}
           </dl>

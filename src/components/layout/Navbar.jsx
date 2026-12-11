@@ -66,19 +66,24 @@ export default function Navbar({ theme, onToggleTheme }) {
             aria-expanded={open}
             aria-controls="nav-panel"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex size-11 cursor-pointer flex-col items-center justify-center gap-1.5 transition-opacity hover:opacity-70"
+            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-sketch-sm px-2.5 transition-opacity hover:opacity-70"
           >
-            <span className={cn('h-0.5 w-7 bg-current transition-transform duration-300', open && 'translate-y-1 rotate-45')} />
-            <span className={cn('h-0.5 w-7 bg-current transition-transform duration-300', open && '-translate-y-1 -rotate-45')} />
+            <span aria-hidden="true" className="flex w-6 flex-col gap-1.5">
+              <span className={cn('h-0.5 w-6 bg-current transition-transform duration-300', open && 'translate-y-1 rotate-45')} />
+              <span className={cn('h-0.5 w-6 bg-current transition-transform duration-300', open && '-translate-y-1 -rotate-45')} />
+            </span>
+            <span aria-hidden="true" className="hidden font-mono text-small font-bold uppercase tracking-[0.1em] sm:inline">
+              {open ? 'Close' : 'Menu'}
+            </span>
           </button>
 
           <a
             href="#top"
             onClick={close}
             aria-label="Youssef Noujoum — back to top"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-2 font-hand text-xl font-semibold"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 font-display text-[1.375rem] leading-none tracking-[-0.02em] transition-opacity hover:opacity-70"
           >
-            YN
+            YN<span className="text-note-ink">.</span>
           </a>
 
           <div className="flex items-center gap-2">
