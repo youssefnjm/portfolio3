@@ -51,20 +51,20 @@ export default function LetterForm() {
   return (
     <div className="inverse relative rotate-1 rounded-sketch border-3 border-paper bg-paper bg-ruled px-6 pb-9 pt-10 shadow-sketch-lg [--rule:40px] sm:px-8.5">
       <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-[10px] border-2 border-dashed border-line" />
-      <Tape className="-top-3.5 left-10 h-7 w-24 -rotate-5" />
+      <Tape size="lg" className="-top-3.5 left-10 -rotate-5" />
       <span
         aria-hidden="true"
-        className="absolute right-5 top-4.5 grid h-19 w-16 rotate-4 place-items-center rounded border-[2.5px] border-dashed border-muted font-hand text-hand font-semibold text-stamp"
+        className="absolute right-5 top-4.5 grid h-19 w-16 rotate-4 place-items-center rounded border-[2.5px] border-dashed border-muted font-hand text-hand text-stamp"
       >
         hi!
       </span>
 
-      <p className="mr-20 font-hand text-[1.75rem] font-semibold leading-10 sm:mr-24 sm:text-[2.125rem]">Dear Youssef,</p>
+      <p className="mr-20 font-hand text-[1.75rem] leading-10 sm:mr-24 sm:text-[2.125rem]">Dear Youssef,</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-2 space-y-6">
         {FIELDS.map((field) => (
           <div key={field.name}>
-            <label htmlFor={`contact-${field.name}`} className="block font-mono text-label uppercase leading-10 tracking-[0.18em] text-muted">
+            <label htmlFor={`contact-${field.name}`} className="block font-mono text-label uppercase leading-10 text-muted">
               {field.label}
             </label>
             {field.multiline ? (
@@ -94,7 +94,7 @@ export default function LetterForm() {
           <Button type="submit" disabled={sending} className="disabled:cursor-wait disabled:opacity-60">
             {sending ? 'Sending…' : 'Send it ✉'}
           </Button>
-          <span role="status" aria-live="polite" className="font-hand text-hand font-semibold text-stamp">
+          <span role="status" aria-live="polite" className="font-hand text-hand text-stamp">
             {status}
           </span>
         </div>

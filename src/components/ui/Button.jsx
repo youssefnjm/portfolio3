@@ -1,16 +1,11 @@
 import { cn } from '../../lib/cn'
 
-const VARIANTS = {
-  solid: 'bg-ink text-paper hover:bg-transparent hover:text-ink',
-  outline: 'bg-transparent text-ink hover:bg-ink hover:text-paper',
-}
-
-/** Hand-drawn button. Renders an <a> when given an href, otherwise a <button>. */
-export default function Button({ href, variant = 'solid', className, children, ...rest }) {
+/** Hand-drawn ink button. Renders an <a> when given an href, otherwise a <button>. */
+export default function Button({ href, className, children, ...rest }) {
   const classes = cn(
     'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sketch-sm border-2 border-ink px-5 py-2.5',
-    'font-mono text-small font-bold uppercase tracking-[0.1em] transition-colors duration-200',
-    VARIANTS[variant],
+    'bg-ink font-mono text-small font-bold uppercase tracking-widest text-paper transition-colors duration-200',
+    'hover:bg-transparent hover:text-ink active:translate-y-0.5',
     className,
   )
   if (href) {
@@ -24,6 +19,21 @@ export default function Button({ href, variant = 'solid', className, children, .
     <button type="button" className={classes} {...rest}>
       {children}
     </button>
+  )
+}
+
+/** Small bold mono link ("GitHub ↗", "Back to page one ↑"): the page's secondary action style. */
+export function TextLink({ className, children, ...rest }) {
+  return (
+    <a
+      className={cn(
+        'font-mono text-small font-bold uppercase tracking-widest text-ink transition-opacity hover:opacity-60',
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </a>
   )
 }
 

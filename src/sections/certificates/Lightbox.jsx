@@ -33,7 +33,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
       aria-modal="true"
       aria-label="Certificate viewer"
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-100 flex flex-col items-center justify-center gap-4 bg-night/90 px-16 py-20 sm:px-20"
+      className="fixed inset-0 z-100 flex animate-fade-in flex-col items-center justify-center gap-4 bg-night/90 px-16 py-20 sm:px-20"
     >
       <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className={`${controlClass} absolute right-4 top-4 sm:right-5 sm:top-5`}>
         ✕
@@ -45,10 +45,10 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
         →
       </button>
 
-      <div className="flex max-h-[72vh] max-w-240 -rotate-[0.6deg] rounded-[14px] border-3 border-cream bg-cream p-2 sm:p-3">
+      <div key={index} className="flex max-h-[72vh] max-w-240 -rotate-[0.6deg] animate-pop rounded-[14px] border-3 border-cream bg-cream p-2 sm:p-3">
         <img src={item.img} alt={`${item.title} certificate`} className="block max-h-[calc(72vh-1.5rem)] max-w-full object-contain" />
       </div>
-      <p className="text-center font-mono text-small tracking-[0.1em] text-cream">
+      <p className="text-center font-mono text-small tracking-widest text-cream">
         {item.title} — {item.issuer}, {item.year} ({index + 1}/{items.length})
       </p>
     </div>,

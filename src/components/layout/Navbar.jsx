@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { LuCornerUpRight, LuSend } from 'react-icons/lu'
-import { NAV_GROUPS, isExternal } from '../../data/site'
+import { NAV_GROUPS } from '../../data/site'
 import { cn } from '../../lib/cn'
+import { linkTarget } from '../../lib/links'
 import Button from '../ui/Button'
 import ThemeToggle from '../ui/ThemeToggle'
 
@@ -60,6 +61,7 @@ export default function Navbar({ theme, onToggleTheme }) {
         className="relative mx-auto h-15 max-w-200 overflow-hidden rounded-sketch border-2 border-ink bg-paper text-ink shadow-sketch-sm"
       >
         <div className="relative flex h-15 items-center justify-between gap-2 px-2">
+          <span aria-hidden="true" className="scroll-progress absolute inset-x-4 bottom-1 h-[3px] rounded-full bg-note" />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -72,7 +74,7 @@ export default function Navbar({ theme, onToggleTheme }) {
               <span className={cn('h-0.5 w-6 bg-current transition-transform duration-300', open && 'translate-y-1 rotate-45')} />
               <span className={cn('h-0.5 w-6 bg-current transition-transform duration-300', open && '-translate-y-1 -rotate-45')} />
             </span>
-            <span aria-hidden="true" className="hidden font-mono text-small font-bold uppercase tracking-[0.1em] sm:inline">
+            <span aria-hidden="true" className="hidden font-mono text-small font-bold uppercase tracking-widest sm:inline">
               {open ? 'Close' : 'Menu'}
             </span>
           </button>
@@ -105,22 +107,19 @@ export default function Navbar({ theme, onToggleTheme }) {
             >
               <p className="font-hand text-lg md:text-[1.375rem]">{group.label}</p>
               <ul className="mt-auto flex flex-col">
-                {group.links.map((link) => {
-                  const external = isExternal(link.href)
-                  return (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        onClick={close}
-                        {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-                        className="inline-flex min-h-9 items-center gap-1.5 font-hand text-base text-muted transition-colors hover:text-ink"
-                      >
-                        <LuCornerUpRight aria-hidden="true" className="shrink-0" />
-                        {link.label}
-                      </a>
-                    </li>
-                  )
-                })}
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={close}
+                      {...linkTarget(link.href)}
+                      className="inline-flex min-h-9 items-center gap-1.5 font-hand text-base text-muted transition-colors hover:text-ink"
+                    >
+                      <LuCornerUpRight aria-hidden="true" className="shrink-0" />
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}

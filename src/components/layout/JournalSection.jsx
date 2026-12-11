@@ -1,8 +1,7 @@
 import { PAGE_COUNT } from '../../data/site'
 import { cn } from '../../lib/cn'
+import { pad2 } from '../../lib/format'
 import Container from './Container'
-
-const pad = (n) => String(n).padStart(2, '0')
 
 /** Faint hand-drawn marks in the page margins. Decorative only. */
 export function MarginDoodles({ left, right }) {
@@ -29,7 +28,7 @@ export default function JournalSection({ id, page, doodles = {}, className, chil
       <Container className="relative">
         {page && (
           <p className="absolute -top-12 right-5 font-mono text-label uppercase text-muted sm:right-8 md:-top-16">
-            Page {pad(page)} / {pad(PAGE_COUNT)}
+            Page {pad2(page)} / {pad2(PAGE_COUNT)}
           </p>
         )}
         {children}

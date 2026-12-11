@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn'
+import { pad2 } from '../../lib/format'
 import Reveal from '../ui/Reveal'
 
 /** Small uppercase chapter label preceded by a short rule. */
@@ -15,7 +16,7 @@ export function Eyebrow({ className, children }) {
 export function Counter({ value }) {
   return (
     <sup className="ml-2 inline-block -translate-y-[1.2em] font-mono text-[0.28em] font-bold tracking-normal text-muted">
-      ({String(value).padStart(2, '0')})
+      ({pad2(value)})
     </sup>
   )
 }

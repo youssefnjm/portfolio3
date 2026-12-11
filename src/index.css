@@ -34,13 +34,6 @@
 }
 @font-face {
   font-family: "Space Mono";
-  src: url("./assets/fonts/space-mono/SpaceMono-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Space Mono";
   src: url("./assets/fonts/space-mono/SpaceMono-Bold.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
@@ -155,7 +148,11 @@
   --text-small--line-height: 1.5;
   --text-label: 0.6875rem;
   --text-label--line-height: 1.5;
-  --text-label--letter-spacing: 0.2em;
+  --text-label--letter-spacing: 0.16em;
+  /* Smallest mono caption: card kickers, tile numbers, ID card fields */
+  --text-micro: 0.65625rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.14em;
   --text-hand: 1.375rem;
   --text-hand--line-height: 1.1;
   --text-hand-lg: 1.75rem;
@@ -179,10 +176,41 @@
   /* Motion */
   --animate-fade-up: fade-up 0.7s ease-out both;
   --animate-marquee: marquee 28s linear infinite;
-  --animate-blink: blink 0.8s steps(1) infinite;
   --animate-bob: bob 1.4s ease-in-out infinite;
   --animate-float-tilt: float-tilt 6s ease-in-out infinite;
-  --animate-wiggle: wiggle 3s ease-in-out infinite;
+  /* Entrances, started by useInView */
+  --animate-draw: draw 0.8s ease-in-out 0.5s both;
+  --animate-stamp: stamp 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.55s both;
+  --animate-develop: develop 2.4s ease-out 0.3s both;
+  --animate-grow-y: grow-y 1.4s ease-out 0.2s both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop: pop 0.35s ease-out both;
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  /* Rubber stamp: dropped from above, lands with a small bounce */
+  @keyframes stamp {
+    0% { opacity: 0; transform: scale(2.2); }
+    60% { opacity: 1; transform: scale(0.92); }
+    100% { opacity: 1; transform: none; }
+  }
+  /* Polaroid developing: washed-out and soft, then full colour */
+  @keyframes develop {
+    from { opacity: 0.4; filter: sepia(0.7) brightness(1.8) contrast(0.5) blur(1.5px); }
+    to { opacity: 1; filter: none; }
+  }
+  @keyframes grow-y {
+    from { transform: scaleY(0); }
+    to { transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92); }
+  }
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(20px) rotate(-1deg); }
@@ -191,9 +219,6 @@
   @keyframes marquee {
     to { transform: translateX(-50%); }
   }
-  @keyframes blink {
-    50% { border-color: transparent; }
-  }
   @keyframes bob {
     50% { transform: translateY(6px); }
   }
@@ -201,10 +226,19 @@
     0%, 100% { transform: rotate(3deg); }
     50% { transform: rotate(1deg) translateY(-10px); }
   }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-1deg); }
-    50% { transform: rotate(1deg); }
+}
+
+/* Reading progress under the navbar: tracks the page scroll where scroll-driven animations exist, stays hidden elsewhere. */
+@utility scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  @supports (animation-timeline: scroll()) {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
   }
+}
+@keyframes grow-x {
+  to { transform: scaleX(1); }
 }
 
 /* Ruled notebook lines. Spacing via --rule (default 48px). */

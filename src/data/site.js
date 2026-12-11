@@ -46,8 +46,6 @@ export const CONTACT_LINKS = [
   { label: 'LinkedIn', value: SITE.linkedinHandle, href: SITE.linkedin },
 ]
 
-export const isExternal = (href) => /^https?:\/\//.test(href)
-
 /** EmailJS (contact form). These are EmailJS's public, client-side IDs. */
 export const EMAILJS = {
   serviceId: 'service_jvcdp3g',

@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import JournalSection from '../../components/layout/JournalSection'
 import SectionHeader, { Counter } from '../../components/layout/SectionHeader'
+import Chip, { ChipGroup } from '../../components/ui/Chip'
 import { Scribble } from '../../components/ui/Paper'
-import Reveal from '../../components/ui/Reveal'
 import { PROJECT_FILTERS, PROJECTS } from '../../data/projects'
 import { SITE } from '../../data/site'
-import { cn } from '../../lib/cn'
+import { NEW_TAB } from '../../lib/links'
 import ProjectCard from './ProjectCard'
 
 export default function Projects() {
@@ -25,37 +25,25 @@ export default function Projects() {
         aside="Four years of notebooks, bugs and shipped ideas. From full-stack apps to servers I hardened by hand."
       />
 
-      <Reveal role="group" aria-label="Filter projects" className="-mt-2 mb-14 flex flex-wrap gap-2.5 md:mb-16">
+      <ChipGroup label="Filter projects">
         {PROJECT_FILTERS.map(({ key, label }) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={filter === key}
-            onClick={() => setFilter(key)}
-            className={cn(
-              'min-h-11 cursor-pointer rounded-pill border-[1.5px] px-4.5 py-2 font-mono text-small uppercase tracking-[0.06em] transition-colors duration-200',
-              filter === key
-                ? 'border-ink bg-ink text-paper'
-                : 'border-muted text-muted hover:border-ink hover:bg-ink hover:text-paper',
-            )}
-          >
+          <Chip key={key} pressed={filter === key} onClick={() => setFilter(key)}>
             {label}
-          </button>
+          </Chip>
         ))}
-      </Reveal>
+      </ChipGroup>
 
-      <div className="grid gap-x-12 gap-y-16 md:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((project, index) => (
           <ProjectCard key={project.name} project={project} index={index} />
         ))}
       </div>
 
-      <p className="mt-20 text-center font-hand text-hand-lg font-semibold text-muted">
+      <p className="mt-20 text-center font-hand text-hand-lg text-muted">
         …and more on{' '}
         <a
           href={SITE.github}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...NEW_TAB}
           className="text-ink underline decoration-wavy decoration-1 underline-offset-[6px] hover:opacity-70"
         >
           GitHub ↗

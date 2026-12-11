@@ -1,4 +1,5 @@
 import portrait from '../assets/illustrations/portrait.jpg'
+import { SITE } from './site'
 
 /**
  * Photo shown in the About polaroid. `src` accepts any image URL:
@@ -15,7 +16,14 @@ export const STATS = [
   { value: '∞', label: 'Coffees' },
 ]
 
-export const ABOUT_TAGS = ['React', 'Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker', 'C / C++']
+/** Handwritten facts on the About profile card. */
+export const ABOUT_FACTS = [
+  { label: 'Name', value: SITE.name },
+  { label: 'Role', value: 'Full-stack developer' },
+  { label: 'Now', value: 'Student at 1337' },
+  { label: 'Open to', value: 'Freelance & teams' },
+  { label: 'Fuel', value: 'Coffee ☕' },
+]
 
 export const TIMELINE = [
   {
